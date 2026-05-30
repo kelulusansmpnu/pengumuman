@@ -1,368 +1,424 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Data Segono Official - Edit & Mutasi</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <style>
-        body { background: #f8fafc; color: #1e293b; font-family: 'Inter', sans-serif; }
-        .stat-card { background: white; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border-left: 5px solid #3b82f6; }
-        .tab-button.active { border-bottom: 4px solid #1d4ed8; color: #1d4ed8; font-weight: 800; }
-        .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); z-index: 1000; overflow-y: auto; padding: 15px; }
-        .modal.active { display: flex; align-items: flex-start; justify-content: center; }
-        .kk-box { background: white; border: 1px solid #e2e8f0; border-radius: 15px; margin-bottom: 1.2rem; overflow: hidden; }
-        input, select { border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px; width: 100%; font-size: 0.9rem; }
-        .label-text { display: block; font-size: 0.7rem; font-weight: 800; color: #64748b; margin-bottom: 5px; text-transform: uppercase; }
-        #login-screen { position: fixed; inset: 0; background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%); z-index: 9999; display: flex; align-items: center; justify-content: center; }
-        .list-item-stat { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.85rem; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman Kelulusan SMP NU 08 Boja</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+  <style>
+    *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      background:
+        radial-gradient(circle at top left,rgba(255,255,255,.22),transparent 28%),
+        linear-gradient(135deg,#022c22,#047857,#16a34a);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:18px;
+    }
+
+    .card{
+      width:100%;
+      max-width:720px;
+      background:#fff;
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:0 30px 80px rgba(0,0,0,.35);
+    }
+
+    .header{
+      background:
+        linear-gradient(rgba(0,80,45,.88),rgba(0,80,45,.88)),
+        radial-gradient(circle at center,#22c55e,#064e3b);
+      color:white;
+      text-align:center;
+      padding:34px 24px 30px;
+      position:relative;
+    }
+
+    .header:after{
+      content:"";
+      position:absolute;
+      inset:14px;
+      border:1px solid rgba(255,255,255,.35);
+      border-radius:22px;
+      pointer-events:none;
+    }
+
+    .logo-box{
+      width:125px;
+      height:125px;
+      margin:0 auto 16px;
+      background:white;
+      border-radius:50%;
+      padding:10px;
+      box-shadow:0 12px 30px rgba(0,0,0,.28);
+      position:relative;
+      z-index:2;
+    }
+
+    .logo-img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border-radius:50%;
+    }
+
+    h1{
+      margin:0;
+      font-size:30px;
+      line-height:1.25;
+      position:relative;
+      z-index:2;
+    }
+
+    .school{
+      margin-top:8px;
+      font-size:18px;
+      font-weight:800;
+      position:relative;
+      z-index:2;
+    }
+
+    .year{
+      margin-top:4px;
+      font-size:15px;
+      opacity:.95;
+      position:relative;
+      z-index:2;
+    }
+
+    .content{
+      padding:32px;
+    }
+
+    .notice{
+      background:#ecfdf5;
+      border:1px solid #86efac;
+      color:#14532d;
+      border-radius:18px;
+      padding:16px;
+      font-size:15px;
+      margin-bottom:24px;
+      text-align:center;
+      font-weight:600;
+    }
+
+    label{
+      display:block;
+      text-align:center;
+      font-size:17px;
+      font-weight:900;
+      color:#14532d;
+      margin-bottom:10px;
+    }
+
+    input{
+      width:100%;
+      padding:18px;
+      border-radius:18px;
+      border:2px solid #d1d5db;
+      outline:none;
+      text-align:center;
+      font-size:21px;
+      letter-spacing:1px;
+      font-weight:800;
+    }
+
+    input:focus{
+      border-color:#16a34a;
+      box-shadow:0 0 0 5px rgba(22,163,74,.16);
+    }
+
+    button{
+      width:100%;
+      border:none;
+      margin-top:16px;
+      padding:18px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#16a34a,#166534);
+      color:white;
+      font-size:18px;
+      font-weight:900;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    button:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 28px rgba(22,163,74,.35);
+    }
+
+    button:disabled{
+      opacity:.65;
+      cursor:not-allowed;
+      transform:none;
+    }
+
+    .error{
+      display:none;
+      margin-top:20px;
+      background:#fef2f2;
+      color:#991b1b;
+      border:2px solid #fecaca;
+      border-radius:16px;
+      padding:16px;
+      text-align:center;
+      font-weight:800;
+    }
+
+    .result{
+      display:none;
+      margin-top:26px;
+      border-radius:24px;
+      padding:26px;
+      border:2px solid #86efac;
+      background:linear-gradient(180deg,#f0fdf4,#ffffff);
+    }
+
+    .result-title{
+      text-align:center;
+      color:#15803d;
+      font-size:27px;
+      font-weight:900;
+      margin-bottom:6px;
+    }
+
+    .result-sub{
+      text-align:center;
+      color:#14532d;
+      font-weight:800;
+      margin-bottom:22px;
+    }
+
+    .data-row{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      padding:12px 0;
+      border-bottom:1px dashed #bbf7d0;
+      font-size:16px;
+    }
+
+    .data-row strong{
+      color:#14532d;
+      min-width:135px;
+    }
+
+    .status{
+      margin-top:22px;
+      padding:18px;
+      border-radius:18px;
+      background:#dcfce7;
+      color:#166534;
+      text-align:center;
+      font-size:23px;
+      font-weight:1000;
+      border:2px solid #86efac;
+    }
+
+    #qrcode{
+      display:flex;
+      justify-content:center;
+      margin-top:20px;
+    }
+
+    .print-btn{
+      background:linear-gradient(135deg,#0f766e,#134e4a);
+    }
+
+    .footer{
+      text-align:center;
+      padding:0 25px 26px;
+      color:#6b7280;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .loading{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.55);
+      z-index:99;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      font-weight:900;
+      font-size:20px;
+    }
+
+    .spinner{
+      width:54px;
+      height:54px;
+      border:6px solid rgba(255,255,255,.3);
+      border-top-color:white;
+      border-radius:50%;
+      animation:spin 1s linear infinite;
+      margin:auto auto 14px;
+    }
+
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    @media print{
+      body{background:white;padding:0}
+      .card{box-shadow:none;border-radius:0}
+      .notice,label,input,#btnCek,.error,.print-btn{display:none!important}
+      .result{display:block!important;border:2px solid #111}
+    }
+  </style>
 </head>
+
 <body>
 
-    <div id="login-screen">
-        <div class="bg-white p-10 rounded-[2rem] shadow-2xl w-full max-w-sm mx-4 text-center">
-            <div class="text-5xl mb-4"></div>
-            <h2 class="text-2xl font-black mb-6 uppercase">Admin Login</h2>
-            <input type="password" id="input-pass" placeholder="••••" class="mb-4 text-center text-3xl border-2 p-4 rounded-2xl w-full outline-none">
-            <button onclick="handleLogin()" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-black shadow-lg">MASUK SISTEM</button>
-        </div>
+<div class="loading" id="loading">
+  <div>
+    <div class="spinner"></div>
+    Mengecek Data Kelulusan...
+  </div>
+</div>
+
+<div class="card">
+  <div class="header">
+    <div class="logo-box">
+      <img src="logo-nu.png" alt="Logo NU" class="logo-img">
+    </div>
+    <h1>Pengumuman Kelulusan</h1>
+    <div class="school">SMP NU 08 BOJA</div>
+    <div class="year">Tahun Ajaran 2025/2026</div>
+  </div>
+
+  <div class="content">
+    <div class="notice">
+      Silakan masukkan NISN Anda dengan benar untuk melihat hasil kelulusan.
     </div>
 
-    <div id="app-content" class="hidden">
-        <header class="bg-blue-800 text-white px-6 py-8 shadow-xl text-center">
-            <h1 class="text-2xl font-black uppercase tracking-tighter" id="head-dusun">Dusun Segono</h1>
-            <p class="text-xs opacity-80" id="head-alamat">Memuat data...</p>
-        </header>
+    <label for="nisn">Masukkan NISN Anda</label>
+    <input type="text" id="nisn" placeholder="Contoh: 1234567890" inputmode="numeric">
 
-        <nav class="bg-white shadow-md flex justify-around sticky top-0 z-50">
-            <button class="tab-button active py-5 px-4 text-xs font-black uppercase" data-tab="dashboard"> Beranda</button>
-            <button class="tab-button py-5 px-4 text-xs font-black uppercase" data-tab="penduduk"> Data Warga</button>
-            <button class="tab-button py-5 px-4 text-xs font-black uppercase" data-tab="pengaturan"> Panel</button>
-        </nav>
+    <button id="btnCek" onclick="cekKelulusan()">Cek Kelulusan</button>
 
-        <main class="container mx-auto p-4 pb-24">
-            <div id="tab-dashboard" class="tab-content">
-                <div class="grid grid-cols-2 gap-4 mb-6">
-                    <div class="stat-card p-5 border-l-blue-600"><p class="label-text">Warga Aktif</p><h3 id="st-total" class="text-3xl font-black">0</h3></div>
-                    <div class="stat-card p-5 border-l-orange-500"><p class="label-text">Total KK</p><h3 id="st-kk" class="text-3xl font-black">0</h3></div>
-                    <div class="stat-card p-5 border-l-emerald-500"><p class="label-text">Laki-Laki</p><h3 id="st-laki" class="text-3xl font-black">0</h3></div>
-                    <div class="stat-card p-5 border-l-rose-500"><p class="label-text">Perempuan</p><h3 id="st-perempuan" class="text-3xl font-black">0</h3></div>
-                </div>
+    <div class="error" id="errorBox"></div>
 
-                <div class="bg-white p-5 rounded-3xl shadow-sm border border-red-100 mb-6">
-                    <h2 class="text-red-700 font-black text-[10px] uppercase mb-4 tracking-widest flex items-center gap-2">
-                        <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span> Laporan Mutasi (Bulan Ini)
-                    </h2>
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="bg-blue-50 p-3 rounded-xl"><p class="text-[9px] font-bold text-blue-600 uppercase">Lahir</p><h4 id="mu-lahir" class="text-xl font-black">0</h4></div>
-                        <div class="bg-gray-100 p-3 rounded-xl"><p class="text-[9px] font-bold text-gray-600 uppercase">Meninggal</p><h4 id="mu-mati" class="text-xl font-black">0</h4></div>
-                        <div class="bg-orange-50 p-3 rounded-xl"><p class="text-[9px] font-bold text-orange-600 uppercase">Pindah</p><h4 id="mu-pindah" class="text-xl font-black">0</h4></div>
-                    </div>
-                </div>
+    <div class="result" id="resultBox">
+      <div class="result-title"> Selamat Anda Lulus</div>
+      <div class="result-sub">dari SMP NU 08 Boja</div>
 
-                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 mb-6">
-                    <h2 class="text-blue-800 font-black text-xs uppercase mb-4 tracking-widest border-b pb-2"> Rincian Pendidikan & Pekerjaan</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div><p class="label-text text-blue-600 mb-3">Tingkat Pendidikan</p><div id="stat-list-pendidikan" class="space-y-1"></div></div>
-                        <div><p class="label-text text-emerald-600 mb-3">Jenis Pekerjaan</p><div id="stat-list-pekerjaan" class="space-y-1"></div></div>
-                    </div>
-                </div>
+      <div class="data-row"><strong>Nama</strong><span id="rNama">-</span></div>
+      <div class="data-row"><strong>NISN</strong><span id="rNisn">-</span></div>
+      <div class="data-row"><strong>Tanggal Lahir</strong><span id="rTanggal">-</span></div>
+      <div class="data-row"><strong>Kelas</strong><span id="rKelas">-</span></div>
+      <div class="data-row"><strong>Keterangan</strong><span id="rKet">-</span></div>
 
-                <button onclick="openForm()" class="w-full bg-blue-700 text-white py-5 rounded-2xl font-black shadow-xl uppercase text-sm">+ Tambah Warga Baru</button>
-            </div>
+      <div class="status">STATUS: LULUS</div>
 
-            <div id="tab-penduduk" class="tab-content hidden">
-                <div class="bg-white p-4 rounded-xl shadow-sm border mb-4 grid grid-cols-2 gap-3">
-                    <div class="col-span-2"><label class="label-text">Pencarian</label><input type="text" id="cari" placeholder="Nama / NIK..." onkeyup="render()"></div>
-                    <div><label class="label-text">RT</label><input type="text" id="filter-rt" placeholder="RT" onkeyup="render()"></div>
-                    <div><label class="label-text">RW</label><input type="text" id="filter-rw" placeholder="RW" onkeyup="render()"></div>
-                </div>
-                <div id="list-kk"></div>
-            </div>
+      <div id="qrcode"></div>
 
-            <div id="tab-pengaturan" class="tab-content hidden">
-                <div class="bg-white p-6 rounded-2xl border mb-6 shadow-sm">
-                    <h2 class="font-black mb-4 text-blue-900 uppercase text-xs">Identitas Wilayah</h2>
-                    <div class="space-y-3">
-                        <input type="text" id="set-dusun" placeholder="Dusun">
-                        <input type="text" id="set-desa" placeholder="Desa">
-                        <input type="text" id="set-kec" placeholder="Kecamatan">
-                        <input type="text" id="set-kab" placeholder="Kabupaten">
-                        <input type="text" id="set-prov" placeholder="Provinsi">
-                        <input type="text" id="set-pass" placeholder="Password Admin">
-                        <button onclick="saveSettings()" class="w-full bg-blue-800 text-white py-3 rounded-xl font-bold uppercase text-[10px]">Simpan Identitas</button>
-                    </div>
-                </div>
-                <div class="bg-white p-6 rounded-2xl border mb-6 shadow-sm">
-                    <h2 class="font-black mb-4 text-green-700 uppercase text-xs">Database Excel</h2>
-                    <input type="file" id="import-excel" accept=".xlsx, .xls" class="mb-3 text-xs">
-                    <button onclick="importData()" class="w-full bg-green-600 text-white py-3 rounded-xl font-bold mb-2 uppercase text-xs">Import Excel</button>
-                    <button onclick="exportExcel()" class="w-full bg-slate-700 text-white py-3 rounded-xl font-bold mb-2 uppercase text-xs">Export Semua Data</button>
-                    <button onclick="resetDB()" class="w-full bg-red-50 text-red-600 py-3 rounded-xl font-bold uppercase text-xs">Reset Data</button>
-                </div>
-            </div>
-        </main>
-
-        <div id="modal-form" class="modal">
-            <div class="bg-white w-full max-w-5xl rounded-[2.5rem] overflow-hidden my-4 shadow-2xl">
-                <div class="bg-blue-800 p-6 text-white flex justify-between items-center">
-                    <h2 id="modal-title" class="font-black uppercase text-xs tracking-widest">Entri Data Penduduk</h2>
-                    <button onclick="closeForm()" class="text-3xl">&times;</button>
-                </div>
-                <form id="form-data" class="p-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <input type="hidden" name="id" id="form-id">
-                    <div class="md:col-span-3 border-b font-black text-[10px] text-blue-700 uppercase">I. Data Kartu Keluarga</div>
-                    <input type="text" name="noKK" placeholder="No. KK" required>
-                    <input type="text" name="namaKepala" placeholder="Kepala Keluarga" required>
-                    <input type="text" name="alamat" placeholder="Alamat">
-                    <input type="text" name="rt" placeholder="RT" required>
-                    <input type="text" name="rw" placeholder="RW" required>
-                    
-                    <div class="md:col-span-3 border-b font-black text-[10px] text-blue-700 uppercase mt-4">II. Data Pribadi & Status Mutasi</div>
-                    <input type="text" name="nik" placeholder="NIK" required>
-                    <input type="text" name="nama" placeholder="Nama Lengkap" required>
-                    <select name="jk"><option value="L">Laki-Laki</option><option value="P">Perempuan</option></select>
-                    <input type="text" name="tempatLahir" placeholder="Tempat Lahir">
-                    <input type="date" name="tglLahir">
-                    <select name="status">
-                        <option value="HIDUP">STATUS: HIDUP (AKTIF)</option>
-                        <option value="LAHIR">STATUS: LAHIR (AKTIF)</option>
-                        <option value="MENINGGAL">STATUS: MENINGGAL (ARSIP)</option>
-                        <option value="PINDAH">STATUS: PINDAH (ARSIP)</option>
-                    </select>
-                    <input type="text" name="pendidikan" placeholder="Pendidikan">
-                    <input type="text" name="pekerjaan" placeholder="Pekerjaan">
-                    <input type="text" name="hubungan" placeholder="Hubungan">
-                    <input type="text" name="ayah" placeholder="Ayah">
-                    <input type="text" name="ibu" placeholder="Ibu">
-                    <input type="hidden" name="tglUpdate" id="tglUpdate">
-                    <button type="submit" id="btn-submit" class="md:col-span-3 bg-blue-700 text-white py-5 rounded-2xl font-black uppercase shadow-lg">Simpan Data</button>
-                </form>
-            </div>
-        </div>
+      <button class="print-btn" onclick="window.print()">Cetak Bukti Kelulusan</button>
     </div>
+  </div>
 
-    <script>
-        let db = JSON.parse(localStorage.getItem('segono_db')) || [];
-        let config = JSON.parse(localStorage.getItem('segono_cfg')) || { pass: "1234", dusun: "Segono", desa: "Segono", kec: "-", kab: "-", prov: "-" };
+  <div class="footer">
+    ï¿½ SMP NU 08 Boja ï¿½ Portal Pengumuman Kelulusan Resmi
+  </div>
+</div>
 
-        function handleLogin() {
-            if(document.getElementById('input-pass').value === config.pass) {
-                document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('app-content').classList.remove('hidden');
-                init();
-            } else { Swal.fire('Error', 'Password Salah!', 'error'); }
-        }
+<script>
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbyd4LCN2DKBSojh-h2X8PxrauHbX3I_VDl_N6qJpfsYRPrJMxo37TyVXhEpU45hJN4/exec";
 
-        function init() {
-            document.getElementById('set-pass').value = config.pass;
-            document.getElementById('set-dusun').value = config.dusun;
-            document.getElementById('set-desa').value = config.desa;
-            document.getElementById('set-kec').value = config.kec;
-            document.getElementById('set-kab').value = config.kab;
-            document.getElementById('set-prov').value = config.prov;
-            refreshUI(); render();
-        }
+  document.getElementById("nisn").addEventListener("keyup", function(e){
+    if(e.key === "Enter") cekKelulusan();
+  });
 
-        function saveSettings() {
-            config = {
-                pass: document.getElementById('set-pass').value,
-                dusun: document.getElementById('set-dusun').value,
-                desa: document.getElementById('set-desa').value,
-                kec: document.getElementById('set-kec').value,
-                kab: document.getElementById('set-kab').value,
-                prov: document.getElementById('set-prov').value
-            };
-            localStorage.setItem('segono_cfg', JSON.stringify(config));
-            refreshUI(); Swal.fire('Berhasil', 'Pengaturan Disimpan', 'success');
-        }
+  async function cekKelulusan(){
+    const nisn = document.getElementById("nisn").value.trim();
+    const btn = document.getElementById("btnCek");
+    const errorBox = document.getElementById("errorBox");
+    const resultBox = document.getElementById("resultBox");
+    const loading = document.getElementById("loading");
 
-        function refreshUI() {
-            document.getElementById('head-dusun').innerText = "Dusun " + config.dusun;
-            document.getElementById('head-alamat').innerText = `Desa ${config.desa}, Kec. ${config.kec}, Kab. ${config.kab}, Prov. ${config.prov}`;
-        }
+    errorBox.style.display = "none";
+    resultBox.style.display = "none";
 
-        function importData() {
-            const f = document.getElementById('import-excel').files[0];
-            if(!f) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const workbook = XLSX.read(new Uint8Array(e.target.result), {type: 'array'});
-                const json = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
-                const now = new Date().toISOString().split('T')[0];
-                db = [...db, ...json.map(x => ({
-                    ...x, 
-                    id: x.id || Date.now() + Math.random(), 
-                    status: (x.status || 'HIDUP').toUpperCase(),
-                    tglUpdate: x.tglUpdate || now
-                }))];
-                localStorage.setItem('segono_db', JSON.stringify(db));
-                render(); Swal.fire('Import Berhasil!', '', 'success');
-            };
-            reader.readAsArrayBuffer(f);
-        }
+    if(!nisn){
+      tampilError("Silakan masukkan NISN Anda terlebih dahulu.");
+      return;
+    }
 
-        document.querySelectorAll('.tab-button').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
-                btn.classList.add('active');
-                document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
-                render();
-            });
-        });
+    btn.disabled = true;
+    loading.style.display = "flex";
 
-        function openForm() { 
-            document.getElementById('modal-title').innerText = "Entri Data Penduduk";
-            document.getElementById('form-id').value = "";
-            document.getElementById('btn-submit').innerText = "SIMPAN WARGA BARU";
-            document.getElementById('modal-form').classList.add('active'); 
-        }
+    try{
+      const url = GAS_URL + "?action=cekKelulusan&nisn=" + encodeURIComponent(nisn);
+      const res = await fetch(url);
+      const data = await res.json();
 
-        function closeForm() { 
-            document.getElementById('modal-form').classList.remove('active'); 
-            document.getElementById('form-data').reset(); 
-        }
+      if(!data.success){
+        tampilError(data.message || "Data tidak ditemukan.");
+        return;
+      }
 
-        function editWarga(id) {
-            const data = db.find(x => x.id == id);
-            if(data) {
-                const form = document.getElementById('form-data');
-                for (let key in data) {
-                    if(form.elements[key]) form.elements[key].value = data[key];
-                }
-                document.getElementById('modal-title').innerText = "Edit Data: " + data.nama;
-                document.getElementById('btn-submit').innerText = "SIMPAN PERUBAHAN";
-                document.getElementById('modal-form').classList.add('active');
-            }
-        }
+      const status = String(data.status || "").toUpperCase();
 
-        document.getElementById('form-data').onsubmit = function(e) {
-            e.preventDefault();
-            const formData = Object.fromEntries(new FormData(e.target));
-            const now = new Date().toISOString().split('T')[0];
-            
-            if(formData.id) {
-                // Proses Update
-                const idx = db.findIndex(x => x.id == formData.id);
-                db[idx] = {...db[idx], ...formData, tglUpdate: now};
-            } else {
-                // Proses Baru
-                formData.id = Date.now();
-                formData.tglUpdate = now;
-                db.push(formData);
-            }
-            
-            localStorage.setItem('segono_db', JSON.stringify(db));
-            render(); closeForm(); 
-            Swal.fire('Berhasil!', 'Data telah diperbarui.', 'success');
-        };
+      if(status !== "LULUS"){
+        tampilError("Mohon maaf, status kelulusan Anda belum dinyatakan LULUS.");
+        return;
+      }
 
-        function render() {
-            const q = document.getElementById('cari').value.toLowerCase();
-            const rt = document.getElementById('filter-rt').value;
-            const rw = document.getElementById('filter-rw').value;
-            const curMonth = new Date().toISOString().split('-').slice(0,2).join('-');
+      document.getElementById("rNama").innerText = data.nama || "-";
+      document.getElementById("rNisn").innerText = data.nisn || "-";
+      document.getElementById("rTanggal").innerText = data.tanggal_lahir || "-";
+      document.getElementById("rKelas").innerText = data.kelas || "-";
+      document.getElementById("rKet").innerText = data.keterangan || "-";
 
-            const aktif = db.filter(x => x.status === 'HIDUP' || x.status === 'LAHIR');
-            document.getElementById('st-total').innerText = aktif.length;
-            document.getElementById('st-laki').innerText = aktif.filter(x => x.jk === 'L').length;
-            document.getElementById('st-perempuan').innerText = aktif.filter(x => x.jk === 'P').length;
+      resultBox.style.display = "block";
 
-            const mutasiBulanIni = db.filter(x => (x.tglUpdate || "").startsWith(curMonth));
-            document.getElementById('mu-lahir').innerText = mutasiBulanIni.filter(x => x.status === 'LAHIR').length;
-            document.getElementById('mu-mati').innerText = mutasiBulanIni.filter(x => x.status === 'MENINGGAL').length;
-            document.getElementById('mu-pindah').innerText = mutasiBulanIni.filter(x => x.status === 'PINDAH').length;
+      buatQR(data);
+      confettiLulus();
 
-            const eduStat = {}; const jobStat = {};
-            aktif.forEach(x => {
-                let edu = (x.pendidikan || "TIDAK SEKOLAH").toUpperCase();
-                let job = (x.pekerjaan || "TIDAK BEKERJA").toUpperCase();
-                eduStat[edu] = (eduStat[edu] || 0) + 1;
-                jobStat[job] = (jobStat[job] || 0) + 1;
-            });
-            document.getElementById('stat-list-pendidikan').innerHTML = Object.keys(eduStat).map(k => `<div class="list-item-stat"><span>${k}</span><span class="font-black">${eduStat[k]}</span></div>`).join('');
-            document.getElementById('stat-list-pekerjaan').innerHTML = Object.keys(jobStat).map(k => `<div class="list-item-stat"><span>${k}</span><span class="font-black text-emerald-600">${jobStat[k]}</span></div>`).join('');
+    }catch(err){
+      tampilError("Gagal menghubungkan ke server. Periksa URL GAS atau koneksi internet.");
+    }finally{
+      btn.disabled = false;
+      loading.style.display = "none";
+    }
+  }
 
-            const filtered = aktif.filter(x => {
-                const matchQ = (x.nama||"").toLowerCase().includes(q) || (x.nik||"").includes(q);
-                const matchRT = rt ? x.rt == rt : true;
-                const matchRW = rw ? x.rw == rw : true;
-                return matchQ && matchRT && matchRW;
-            });
+  function tampilError(pesan){
+    const errorBox = document.getElementById("errorBox");
+    errorBox.innerText = pesan;
+    errorBox.style.display = "block";
+  }
 
-            const groups = {};
-            filtered.forEach(p => { if(!groups[p.noKK]) groups[p.noKK] = []; groups[p.noKK].push(p); });
-            document.getElementById('st-kk').innerText = Object.keys(groups).length;
+  function confettiLulus(){
+    confetti({particleCount:180,spread:90,origin:{y:.6}});
+    setTimeout(()=>confetti({particleCount:120,spread:120,origin:{y:.7}}),500);
+  }
 
-            const list = document.getElementById('list-kk');
-            list.innerHTML = '';
-            for(let kk in groups) {
-                const h = groups[kk][0];
-                list.innerHTML += `
-                    <div class="kk-box">
-                        <div class="bg-blue-50 p-4 border-b text-[10px] font-black uppercase flex justify-between items-center">
-                            <span> ${h.namaKepala} (RT ${h.rt}/RW ${h.rw})</span>
-                            <button onclick="ubahStatusKK('${kk}')" class="text-blue-500 bg-white px-2 py-1 rounded border border-blue-200 text-[8px]">MUTASI 1 KK</button>
-                        </div>
-                        <div class="p-1">${groups[kk].map(m => `<div class="p-3 border-b text-[10px] flex justify-between items-center">
-                            <span class="flex-1"><b>${m.nama}</b> (${m.hubungan})</span> 
-                            <div class="flex gap-4">
-                                <button onclick="editWarga('${m.id}')" class="text-blue-500 font-bold"> Edit</button>
-                                <button onclick="ubahStatusIndividu('${m.id}')" class="text-gray-400"> Mutasi</button>
-                            </div>
-                        </div>`).join('')}</div>
-                    </div>`;
-            }
-        }
+  function buatQR(data){
+    const qrBox = document.getElementById("qrcode");
+    qrBox.innerHTML = "";
 
-        async function ubahStatusIndividu(id) {
-            const { value: status } = await Swal.fire({
-                title: 'Ubah Status Warga',
-                input: 'select',
-                inputOptions: { 'HIDUP': 'Hidup', 'MENINGGAL': 'Meninggal', 'PINDAH': 'Pindah' },
-                showCancelButton: true
-            });
-            if (status) {
-                const idx = db.findIndex(x => x.id == id);
-                db[idx].status = status;
-                db[idx].tglUpdate = new Date().toISOString().split('T')[0];
-                localStorage.setItem('segono_db', JSON.stringify(db));
-                render();
-                Swal.fire('Terarsip', 'Status berhasil diperbarui', 'success');
-            }
-        }
+    const teksQR =
+      "BUKTI KELULUSAN SMP NU 08 BOJA\n" +
+      "Nama: " + (data.nama || "-") + "\n" +
+      "NISN: " + (data.nisn || "-") + "\n" +
+      "Status: LULUS\n" +
+      "Tahun Ajaran: 2025/2026";
 
-        async function ubahStatusKK(noKK) {
-            const { value: status } = await Swal.fire({
-                title: 'Mutasi Satu Keluarga',
-                input: 'select',
-                inputOptions: { 'PINDAH': 'Pindah Domisili', 'MENINGGAL': 'Meninggal (Seluruhnya)' },
-                showCancelButton: true
-            });
-            if (status) {
-                db.forEach((x, idx) => {
-                    if(x.noKK === noKK) {
-                        db[idx].status = status;
-                        db[idx].tglUpdate = new Date().toISOString().split('T')[0];
-                    }
-                });
-                localStorage.setItem('segono_db', JSON.stringify(db));
-                render();
-                Swal.fire('Berhasil', 'Seluruh keluarga telah dimutasi', 'success');
-            }
-        }
+    new QRCode(qrBox, {
+      text: teksQR,
+      width: 120,
+      height: 120
+    });
+  }
+</script>
 
-        function resetDB() { if(confirm('Hapus selamanya?')) { db = []; localStorage.setItem('segono_db', JSON.stringify(db)); render(); } }
-        function exportExcel() {
-            const ws = XLSX.utils.json_to_sheet(db);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "Data_Lengkap");
-            XLSX.writeFile(wb, `Database_Segono_Lengkap.xlsx`);
-        }
-    </script>
 </body>
 </html>
